@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.login-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f4ff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px; /* offset for fixed Navbar */
+}
+
+/* Soft mesh background */
+.login-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, #dce8ff 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 80% 80%, #e0d7ff 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 60% 10%, #d0eeff 0%, transparent 50%);
+  z-index: 0;
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  width: 100%;
+  max-width: 960px;
+  gap: 32px;
+}
+
+/* Page Header */
+.login-header {
+  text-align: center;
+}
+
+.login-header .site-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4361ee;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(67, 97, 238, 0.08);
+}
+
+.login-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.login-header p {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Cards Row */
+.cards-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Card */
+.card6 {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 340px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 16px 40px rgba(67, 97, 238, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card6::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4361ee, #7c3aed);
+  border-radius: 20px 20px 0 0;
+}
+
+.card6.admin-card::before {
+  background: linear-gradient(90deg, #0ea5e9, #4361ee);
+}
+
+/* Card Icon */
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 22px;
+  background: linear-gradient(135deg, #ede9fe, #dbeafe);
+}
+
+.admin-card .card-icon {
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+}
+
+/* Card Title */
+.card6 h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.card6 .card-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 24px;
+}
+
+/* Form Fields */
+.field-group {
+  margin-bottom: 16px;
+}
+
+.card6 label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+.card6 input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  outline: none;
+}
+
+.card6 input::placeholder {
+  color: #cbd5e1;
+}
+
+.card6 input:focus {
+  border-color: #4361ee;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* Login Button */
+.card6 .login-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4361ee, #7c3aed);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+}
+
+.admin-card .login-btn {
+  background: linear-gradient(135deg, #0ea5e9, #4361ee);
+}
+
+.card6 .login-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.card6 .login-btn:active {
+  transform: translateY(0);
+}
+
+/* Divider */
+.card-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 16px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.card-divider::before,
+.card-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #f1f5f9;
+}
+
+/* Forgot password */
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: #4361ee;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: -8px;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Message */
+.message {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  text-align: center;
+  width: 100%;
+  max-width: 704px;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card6 {
+  animation: fadeUp 0.5s ease both;
+}
+
+.cards-row .card6:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.login-header {
+  animation: fadeUp 0.4s ease both;
+}

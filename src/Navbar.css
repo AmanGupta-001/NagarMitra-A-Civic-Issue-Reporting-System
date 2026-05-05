@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+/* ─── Reset & Variables ─── */
+:root {
+  --saffron: #f97316;
+  --saffron-deep: #ea580c;
+  --gold: #fbbf24;
+  --white: #ffffff;
+  --ink: #1a1a2e;
+  --ink-light: #374151;
+  --surface: rgba(255,255,255,0.12);
+  --shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+
+/* ─── Navbar ─── */
+.navbar {
+  background: linear-gradient(100deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  z-index: 1000;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f97316, #fbbf24, #f97316);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.navbar.scrolled {
+  height: 60px;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(16px);
+}
+
+/* ─── Logo ─── */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  border-radius: 50%;
+  height: 48px;
+  width: 48px;
+  border: 2px solid var(--gold);
+  transition: transform 0.4s ease, border-color 0.3s;
+  object-fit: cover;
+}
+
+.logo img:hover {
+  transform: rotate(8deg) scale(1.08);
+  border-color: var(--saffron);
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.logo-text span {
+  color: var(--gold);
+  display: block;
+  font-size: 0.65rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ─── Nav Buttons ─── */
+.navbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.navbar-right button {
+  padding: 9px 20px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.88);
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
+}
+
+.navbar-right button:hover {
+  background: var(--saffron);
+  border-color: var(--saffron);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+}
+
+.navbar-right button.btn-primary {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-color: transparent;
+  color: white;
+}
+
+.navbar-right button.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+}
+
+/* ─── Hamburger ─── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate to X when open */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .navbar-right {
+    display: none;
+    flex-direction: column;
+    background: #0f3460;
+    position: absolute;
+    top: 72px;
+    right: 0;
+    width: 220px;
+    padding: 16px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: var(--shadow);
+    gap: 6px;
+  }
+
+  .navbar-right.active {
+    display: flex;
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .navbar-right button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .logo-text {
+    display: none;
+  }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
